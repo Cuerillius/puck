@@ -4,25 +4,26 @@ import tsconfigPaths from "vite-tsconfig-paths";
 import { defineConfig } from "vitest/config";
 
 export default defineConfig({
-  plugins: [react(), tsconfigPaths()],
+    plugins: [react(), tsconfigPaths()],
 
-  test: {
-    browser: {
-      enabled: true,
-      provider: playwright(),
-      // https://vitest.dev/config/browser/playwright
-      instances: [{ browser: "chromium" }],
+    test: {
+        browser: {
+            enabled: true,
+            provider: playwright(),
+            // https://vitest.dev/config/browser/playwright
+            instances: [{ browser: "chromium", viewport: { width: 1920, height: 1080 } }],
+            screenshotFailures: false,
+        },
+        setupFiles: "./vitest.setup.ts",
     },
-    setupFiles: "./vitest.setup.ts",
-  },
-  optimizeDeps: {
-    include: [
-      "vitest-browser-react",
-      "@tanstack/react-query",
-      "react-scroll-parallax",
-      "sonner",
-      "clsx",
-      "tailwind-merge",
-    ],
-  },
+    optimizeDeps: {
+        include: [
+            "vitest-browser-react",
+            "@tanstack/react-query",
+            "react-scroll-parallax",
+            "sonner",
+            "clsx",
+            "tailwind-merge",
+        ],
+    },
 });
